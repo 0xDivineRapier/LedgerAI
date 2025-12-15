@@ -177,7 +177,7 @@ const FeatureTag = ({ label }: { label: string }) => (
     </div>
 );
 
-const DocCard = ({ title, children }: { title: string, children: React.ReactNode }) => (
+const DocCard = ({ title, children }: { title: string, children?: React.ReactNode }) => (
   <div className="glass-panel p-6 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
     <h4 className="font-bold text-white mb-3 text-lg">{title}</h4>
     <div className="text-sm text-slate-400 leading-relaxed">

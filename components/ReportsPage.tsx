@@ -11,11 +11,13 @@ interface ReportsPageProps {
 const ReportsPage: React.FC<ReportsPageProps> = ({ accounts }) => {
   
   // Calculations
-  const totalRevenue = Object.values(accounts)
+  const accountList = Object.values(accounts) as Account[];
+
+  const totalRevenue = accountList
     .filter(a => a.type === AccountType.REVENUE && a.currency === CurrencyCode.USD)
     .reduce((acc, curr) => acc + curr.balanceCents, 0n);
 
-  const totalExpense = Object.values(accounts)
+  const totalExpense = accountList
     .filter(a => a.type === AccountType.EXPENSE && a.currency === CurrencyCode.USD)
     .reduce((acc, curr) => acc + curr.balanceCents, 0n);
 
@@ -23,7 +25,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ accounts }) => {
   const margin = totalRevenue > 0n ? Number((netIncome * 10000n) / totalRevenue) / 100 : 0;
 
   // Mock bar chart data percentages
-  const expenseAccounts = Object.values(accounts).filter(a => a.type === AccountType.EXPENSE);
+  const expenseAccounts = accountList.filter(a => a.type === AccountType.EXPENSE);
   const maxExpense = expenseAccounts.reduce((max, curr) => curr.balanceCents > max ? curr.balanceCents : max, 0n);
   
   return (

@@ -228,19 +228,19 @@ const App: React.FC = () => {
   };
 
   const totalAssets = useMemo(() => {
-    return Object.values(state.accounts)
+    return (Object.values(state.accounts) as Account[])
       .filter(a => a.type === AccountType.ASSET && a.currency === CurrencyCode.USD)
       .reduce((acc, curr) => acc + curr.balanceCents, 0n);
   }, [state.accounts]);
 
   const totalRevenue = useMemo(() => {
-    return Object.values(state.accounts)
+    return (Object.values(state.accounts) as Account[])
         .filter(a => a.type === AccountType.REVENUE && a.currency === CurrencyCode.USD)
         .reduce((acc, curr) => acc + curr.balanceCents, 0n);
   }, [state.accounts]);
 
   const totalLiability = useMemo(() => {
-    return Object.values(state.accounts)
+    return (Object.values(state.accounts) as Account[])
       .filter(a => a.type === AccountType.LIABILITY && a.currency === CurrencyCode.USD)
       .reduce((acc, curr) => acc + curr.balanceCents, 0n);
   }, [state.accounts]);
