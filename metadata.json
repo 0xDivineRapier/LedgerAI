@@ -1,0 +1,5 @@
+{
+  "name": "LedgerAI - Fintech Grade Finance",
+  "description": "A high-integrity personal finance dashboard featuring integer-based currency arithmetic (BigInt), double-entry ledger simulation, and AI-driven transaction categorization and financial insights.",
+  "requestFramePermissions": []
+}
